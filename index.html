@@ -1,0 +1,93 @@
+<html>
+<head>
+	<title>Password Generator</title>
+	<style>
+		*{text-align:center; font-size:35px;}
+		body{background-color:rgb(140, 163, 87);}
+		input[type=checkbox]{width:2%;height:0.4em;}
+		input[type=submit]{border-radius:30px; padding:10px;}
+		.btn:hover{background-color:rgb(87, 128, 0); color:white;}
+	</style>
+</head>
+    <br/>
+	<h1>Generate Password!</h1>
+	<form onsubmit="show()">
+		<input type="number" id="len" placeholder="Enter Password Length"/><br/><br/>
+		<input type="checkbox" id="uc"/> Uppercase<br/>
+		<input type="checkbox" id="di"/> Digit<br/>
+		<input type="checkbox" id="sp" /> Special Character<br/><br/>
+		<input type="submit" class="btn"/><br/>
+	</form>
+	<h2 id="msg"></h2>
+
+
+
+	<script>
+		function show(){
+			event.preventDefault();
+			let len = document.getElementById("len");
+			let msg = document.getElementById("msg");
+			let uc = document.getElementById("uc");
+			let di = document.getElementById("di");
+			let sp = document.getElementById("sp");
+			let password = "";
+
+			if(len.value===""){
+				alert("Length cannot be Empty!");
+				msg.innerHTML = "";
+				len.focus();
+				return;
+				
+			}
+
+            let le = parseInt(len.value);
+            
+			if((le<6 || le>12)){
+				alert("Password length should be min 6 and max 12");
+				len.value="";
+				len.focus();
+				msg.innerHTML = "";
+				return;
+			}
+
+            let text = "abcdefghijklmnopqrstuvwxyz"
+
+			if(uc.checked)
+				text = text+ text.toUpperCase();
+			if(di.checked)
+				text = text+ "0123456789"
+			if(sp.checked)
+				text = text+ "!@#$%^&*()"	
+
+            if(uc.checked && di.checked && sp.checked){
+                while(true){
+                    password = "";
+                    for(i = 1; i <= le; i++){
+                        let r = parseInt(Math.random() * text.length);
+                        password += text[r];
+                    }
+
+                    let hasLower = /[a-z]/.test(password);
+                    let hasUpper = /[A-Z]/.test(password);
+                    let hasDigit = /[0-9]/.test(password);
+                    let hasSpecial = /[!@#$%^&*()]/.test(password);
+
+                    if(hasLower && hasUpper && hasDigit && hasSpecial){
+                        break;
+                    }
+                }
+            } else{
+                    for(i=1; i<=le; i++){
+                        let r = parseInt(Math.random()*text.length);
+                        password+=text[r];
+                    }
+            }
+
+			let ans = "Length is: "+len.value +  " & Password is: " +password;
+			msg.innerHTML = ans;
+
+
+		}
+	</script>
+
+</html>
